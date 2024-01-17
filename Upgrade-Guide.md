@@ -8,6 +8,14 @@ docker-compose exec pfdb sh -c "exec mysqldump pf -uroot -p\${MYSQL_ROOT_PASSWOR
 ```
 This dumps your current pathfinder database to the /tmp/ folder. You'll probably want to move this somewhere more permanent, or update the path in the command before running it. 
 
+If you ever need to restore the dump use something like 
+```
+docker-compose down
+docker-compose up -d pfdb
+gunzip < "/tmp/<<YOURFILENAME>>.sql.gz" | docker compose exec -T "pfdb" sh -c "exec mysql pf -uroot -p\${MYSQL_ROOT_PASSWORD}"
+```
+Adjust your dump file location and filename and be aware that a dump restore removes all current data in the database !
+
 ### 2. Pull the latest version and rebuild your containers:
 ```shell
 docker-compose down
