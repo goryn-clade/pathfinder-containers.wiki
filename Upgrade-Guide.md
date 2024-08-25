@@ -22,7 +22,7 @@ docker-compose down
 git stash
 git pull --recurse-submodules
 git stash apply
-docker-compose up -d --build
+docker-compose up -d 
 ```
 This will "stash" any local changes you have made, like modifications to pathfinder.ini and your .env file so that they don't get removed or cause merge conflicts when you pull the new version. It then pulls any changes to repositories, reapplies the stashed changes and rebuilds the docker-containers with the changes. 
 
